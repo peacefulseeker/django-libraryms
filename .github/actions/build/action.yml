@@ -32,6 +32,12 @@ runs:
       run: echo "PYTHON_VERSION=${{ steps.setup-python.outputs.python-version }}" >> $GITHUB_ENV
       shell: bash
 
+    # Poetry itself runs on the runner's default python3 (3.14 on ubuntu-latest) and
+    # would build .venv on that interpreter; pin it to the one from setup-python.
+    - name: Point poetry at the project python
+      run: poetry env use "${{ steps.setup-python.outputs.python-path }}"
+      shell: bash
+
     - name: Install dependencies
       if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
       run: poetry install --no-interaction --no-root --with dev
