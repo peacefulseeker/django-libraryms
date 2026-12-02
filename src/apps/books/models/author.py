@@ -7,8 +7,15 @@ from django.utils.translation import gettext_lazy as _
 
 from core.utils.models import TimestampedModel
 
+
+def current_year() -> int:
+    return datetime.today().year
+
+
+# Callable limit: evaluated at validation time and serialized into migrations as a
+# reference, so a new calendar year no longer produces a new migration.
 max_year_validator = MaxValueValidator(
-    datetime.today().year,
+    current_year,
     message="Year of birth cannot be greater than current year",
 )
 
