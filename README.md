@@ -21,7 +21,9 @@ Check out the [MVP Goal & Requirements](../../wiki/MVP-Goal-&-Requirements)
 
 ### Tool versions
 
-Check [tool-versions](./.tool-versions)
+Managed with [mise](https://mise.jdx.dev) – see [mise.toml](./mise.toml). Run `mise install`; on `cd` mise creates and activates `.venv` with the pinned Python, so `poetry sync` installs into it.
+
+`psql` / `pg_dump` (used by Makefile db targets) are not managed by mise: `brew install libpq`. Postgres itself runs via `docker compose`.
 
 #### Clone project(s) locally
 

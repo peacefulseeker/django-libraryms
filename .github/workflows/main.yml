@@ -6,7 +6,7 @@ on:
       - main
     paths-ignore:
       - '**.md'
-      - '.tool-versions'
+      - 'mise.toml'
       - '.gitignore'
       - '.vscode/**'
       - 'demo/**'

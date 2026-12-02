@@ -67,3 +67,22 @@ def test_healtcheck(client):
 
     assert response.status_code == HTTP_200_OK
     assert response.content == b"ok"
+
+
+@pytest.mark.django_db
+def test_readiness_ok(client):
+    response = client.get("/readyz")
+
+    assert response.status_code == HTTP_200_OK
+    assert response.content == b"ok"
+
+
+@pytest.mark.django_db
+def test_readiness_db_unavailable(client):
+    from django.db import OperationalError
+
+    with patch("core.middleware.healthcheck.connection.cursor", side_effect=OperationalError):
+        response = client.get("/readyz")
+
+    assert response.status_code == status.HTTP_503_SERVICE_UNAVAILABLE
+    assert response.content == b"db unavailable"

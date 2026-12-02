@@ -5,7 +5,7 @@
 .env.ci
 .git/
 .github/
-.tool-versions
+mise.toml
 *.sqlite3
 .DS_Store
 .coverage

@@ -5,17 +5,19 @@ runs:
   using: composite
 
   steps:
-    - name: Install poetry
-      uses: snok/install-poetry@v1
-      with:
-        version: 2.1.1
-
+    # setup-python must come first: install-poetry installs Poetry on whatever python3 is
+    # on PATH. On the runner default (3.14) Poetry 2.1.1 builds .venv on 3.14 regardless
+    # of `poetry env use`, which fails the project's ~3.11 constraint.
     - name: Install python
       id: setup-python
       uses: actions/setup-python@v5
       with:
-        cache: 'poetry'
         python-version-file: 'pyproject.toml'
+
+    - name: Install poetry
+      uses: snok/install-poetry@v1
+      with:
+        version: 2.1.1
 
     - name: Load cached venv
       id: cached-poetry-dependencies

@@ -1,0 +1,8 @@
+[tools]
+python = "3.11.11"
+poetry = "2.1.1"
+
+[env]
+# mise creates .venv with the Python above and activates it on `cd`, so Poetry
+# installs into it instead of building a venv on its own (Homebrew 3.*) interpreter.
+_.python.venv = { path = ".venv", create = true }
