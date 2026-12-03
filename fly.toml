@@ -4,7 +4,7 @@
 #
 
 app = 'django-libraryms'
-primary_region = 'waw'
+primary_region = 'arn'
 
 [build]
 
