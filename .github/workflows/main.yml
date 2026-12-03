@@ -66,9 +66,13 @@ jobs:
       - name: test with coverage
         run: make testwithcoverage
 
+      # Inline instead of tj-actions/coverage-badge-py: the action installs the latest
+      # setuptools, and setuptools>=81 dropped pkg_resources, which coverage-badge imports.
       - name: Generate coverage badge
         if: github.ref == 'refs/heads/main'
-        uses: tj-actions/coverage-badge-py@v2
+        run: |
+          pip install "setuptools<81" coverage-badge
+          coverage-badge -f -o coverage.svg
 
       - name: Verify changed coverage.svg
         uses: tj-actions/verify-changed-files@v14
