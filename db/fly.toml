@@ -4,10 +4,10 @@
 #
 
 app = 'django-libraryms-db-pg-17'
-primary_region = 'waw'
+primary_region = 'fra'
 
 [env]
-  PRIMARY_REGION = 'waw'
+  PRIMARY_REGION = 'fra'
 
 [[mounts]]
   source = 'pg_data'
